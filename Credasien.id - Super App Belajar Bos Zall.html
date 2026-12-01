@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credasien.id - Ruang Belajar Bos Zall</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* =========================================================
+           CRISP CYBER-GLASS DARK UI (ZERO backdrop-filter: blur)
+        ========================================================= */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: "Inter", sans-serif;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: linear-gradient(145deg, #050814 0%, #0b1121 50%, #091826 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+        }
+
+        .cyber-panel {
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .cyber-subcard {
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .btn-tap {
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .btn-tap:active {
+            transform: scale(0.97);
+        }
+
+        /* 3D Flashcard Flip */
+        .flip-perspective {
+            perspective: 1100px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            min-height: 235px;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-face-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Equalizer Animation */
+        @keyframes eqWave {
+            0%, 100% { transform: scaleY(0.25); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            transform: scaleY(0.25);
+        }
+        .eq-active .eq-bar:nth-child(1) { animation: eqWave 0.65s ease-in-out infinite; }
+        .eq-active .eq-bar:nth-child(2) { animation: eqWave 0.48s ease-in-out 0.14s infinite; }
+        .eq-active .eq-bar:nth-child(3) { animation: eqWave 0.78s ease-in-out 0.25s infinite; }
+        .eq-active .eq-bar:nth-child(4) { animation: eqWave 0.54s ease-in-out 0.08s infinite; }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-600 selection:text-white pb-28">
+
+    <!-- Toast Notification Stack -->
+    <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-max max-w-[92vw]"></div>
+
+    <!-- =========================================================
+         STICKY TOP HEADER + 6-TAB 1-TAP NAVIGATION
+    ========================================================= -->
+    <header class="sticky top-0 z-30 cyber-panel border-x-0 border-t-0 rounded-none px-3.5 sm:px-6 pt-3 pb-2.5">
+        <div class="max-w-7xl mx-auto">
+            <!-- Brand & Live Streak/Level Pill -->
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-500 text-white flex items-center justify-center shadow-md shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="font-black text-base sm:text-lg tracking-tight leading-none text-white">Credasien.id</h1>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">GRATIS</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 font-medium mt-0.5">Ruang Belajar Pintar • Bos Zall</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl cyber-subcard text-xs font-extrabold text-amber-400">
+                        <span>🔥</span>
+                        <span id="hdrStreakCount">1 Hari</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl cyber-subcard text-xs font-extrabold text-indigo-300">
+                        <span id="hdrLevelLabel">Lv.1 Pelajar Pemula</span>
+                        <span class="text-slate-500">•</span>
+                        <span id="hdrXpLabel" class="text-emerald-400">0 XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6-Tab Horizontal 1-Tap Navigation -->
+            <nav id="mainTabNav" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" data-tab="dashboard" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow cursor-pointer">
+                    1. Dashboard &amp; Streak
+                </button>
+                <button type="button" data-tab="jadwal" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cyber-subcard text-slate-200 cursor-pointer">
+                    2. Jadwal &amp; Pengingat
+                </button>
+                <button type="button" data-tab="ai" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cyber-subcard text-slate-200 cursor-pointer">
+                    3. Asisten AI Belajar
+                </button>
+                <button type="button" data-tab="musik" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cyber-subcard text-slate-200 cursor-pointer">
+                    4. Ruang Musik
+                </button>
+                <button type="button" data-tab="pomodoro" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cyber-subcard text-slate-200 cursor-pointer">
+                    5. Pomodoro &amp; Tugas
+                </button>
+                <button type="button" data-tab="catatan" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cyber-subcard text-slate-200 cursor-pointer">
+                    6. Catatan &amp; Flashcards
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN APPLICATION WORKSPACE
+    ========================================================= -->
+    <main class="max-w-7xl mx-auto p-3.5 sm:p-5 lg:p-6 space-y-5">
+
+        <!-- =====================================================
+             TAB 1: DASHBOARD & STREAK
+        ===================================================== -->
+        <section id="sec-dashboard" class="tab-panel space-y-5">
+            <!-- Exclusive Welcome Banner -->
+            <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-700 to-emerald-600 text-white p-5 sm:p-8 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-white/20 border border-white/30">
+                                ⚡ SEMUA FITUR TERBUKA • 100% GRATIS
+                            </span>
+                            <span id="heroStreakPill" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-400/25 text-amber-100 border border-amber-300/30">
+                                🔥 Streak Belajar: 1 Hari Berturut-Turut
+                            </span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                            Selamat Datang yth, Bos Zall
+                        </h2>
+                        <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+                            Pantau streak harian, cek jadwal pelajaran &amp; countdown ujian, tanya PR ke Asisten AI, dengarkan musik 30 detik anti-error, dan kumpulkan XP setiap kali belajar!
+                        </p>
+                    </div>
+
+                    <!-- Live Indonesian Digital Clock & Date -->
+                    <div class="bg-slate-950/40 border border-white/20 rounded-3xl p-4 sm:p-5 text-center sm:text-right shrink-0 min-w-[220px]">
+                        <p class="text-[11px] uppercase tracking-widest font-bold text-emerald-300">Waktu Real-Time</p>
+                        <div id="liveClockText" class="text-3xl sm:text-4xl font-black tracking-tight mt-1 font-mono">00:00:00</div>
+                        <p id="liveDateText" class="text-xs font-semibold text-indigo-100 mt-1">Memuat tanggal...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Streak, XP & Level Progress Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-4 cyber-panel rounded-3xl p-5 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center text-3xl shrink-0">
+                        🔥
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Streak Belajar Harian</p>
+                        <h3 id="dashStreakBig" class="text-2xl sm:text-3xl font-black text-white mt-0.5">1 Hari</h3>
+                        <p class="text-[11px] text-emerald-400 font-semibold mt-0.5">Aktif hari ini • Pertahankan terus!</p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-8 cyber-panel rounded-3xl p-5 flex flex-col justify-between space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pangkat &amp; Level XP Bos Zall</p>
+                            <h3 id="dashRankTitle" class="text-lg sm:text-xl font-black text-indigo-300 mt-0.5">Level 1 — Pelajar Pemula</h3>
+                        </div>
+                        <span id="dashXpCounter" class="px-3.5 py-1.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
+                            0 / 100 XP
+                        </span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+                        <div id="dashXpBarFill" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-[11px] text-slate-400 font-medium">
+                        <span>• Tanya AI: <strong class="text-emerald-400">+15 XP</strong></span>
+                        <span>• Flashcard Hafal: <strong class="text-emerald-400">+10 XP</strong></span>
+                        <span>• Tugas Selesai: <strong class="text-emerald-400">+20 XP</strong></span>
+                        <span>• Sesi Pomodoro: <strong class="text-emerald-400">+50 XP</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motivation Card with "Ganti Motivasi" -->
+            <div class="cyber-panel rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0 font-black text-xl">
+                        “
+                    </div>
+                    <div>
+                        <p id="quoteDisplayText" class="text-xs sm:text-sm font-bold italic leading-relaxed text-slate-100"></p>
+                        <p id="quoteDisplayAuthor" class="text-[11px] text-slate-400 mt-1"></p>
+                    </div>
+                </div>
+                <button type="button" id="btnChangeQuote" class="shrink-0 self-end sm:self-center px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white text-xs font-extrabold shadow cursor-pointer btn-tap">
+                    Ganti Motivasi
+                </button>
+            </div>
+
+            <!-- Today's Schedule + Nearest Exam/Deadline Summary -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- Today's Schedule Preview -->
+                <div class="cyber-panel rounded-3xl p-5 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-black text-white">Jadwal Pelajaran Hari Ini</h3>
+                            <p id="dashTodayDayName" class="text-xs text-indigo-400 font-bold">Hari ini</p>
+                        </div>
+                        <button type="button" data-goto="jadwal" class="goto-btn px-3 py-1.5 rounded-xl cyber-subcard text-xs font-bold text-indigo-300 cursor-pointer">
+                            Kelola Jadwal &rarr;
+                        </button>
+                    </div>
+                    <div id="dashTodayScheduleList" class="space-y-2"></div>
+                </div>
+
+                <!-- Nearest Reminders Countdown Preview -->
+                <div class="cyber-panel rounded-3xl p-5 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-black text-white">Pengingat Ujian &amp; Deadline Terdekat</h3>
+                            <p class="text-xs text-slate-400">Hitung mundur otomatis agar tidak terlewat</p>
+                        </div>
+                        <button type="button" data-goto="jadwal" class="goto-btn px-3 py-1.5 rounded-xl cyber-subcard text-xs font-bold text-rose-300 cursor-pointer">
+                            + Pengingat &rarr;
+                        </button>
+                    </div>
+                    <div id="dashRemindersList" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 2: JADWAL & PENGINGAT (NEW FEATURE)
+        ===================================================== -->
+        <section id="sec-jadwal" class="tab-panel hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Left (7 cols): Weekly Lesson Schedule -->
+                <div class="lg:col-span-7 cyber-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl font-black text-white">Jadwal Pelajaran Mingguan</h2>
+                            <p class="text-xs text-slate-400">Pilih hari untuk melihat atau menambahkan jadwal pelajaran.</p>
+                        </div>
+                        <span id="scheduleDayBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-600/20 text-indigo-300 border border-indigo-500/30">Senin</span>
+                    </div>
+
+                    <!-- Day Filter Pills (Senin - Sabtu) -->
+                    <div id="dayFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                        <button type="button" data-day="Senin" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer">Senin</button>
+                        <button type="button" data-day="Selasa" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Selasa</button>
+                        <button type="button" data-day="Rabu" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Rabu</button>
+                        <button type="button" data-day="Kamis" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Kamis</button>
+                        <button type="button" data-day="Jumat" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Jumat</button>
+                        <button type="button" data-day="Sabtu" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Sabtu</button>
+                    </div>
+
+                    <!-- Add Schedule Form -->
+                    <form id="addScheduleForm" class="cyber-subcard rounded-2xl p-3.5 space-y-2.5">
+                        <p class="text-xs font-extrabold text-indigo-300">+ Tambah Mata Pelajaran</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <select id="schedDayInput" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-white">
+                                <option value="Senin">Senin</option>
+                                <option value="Selasa">Selasa</option>
+                                <option value="Rabu">Rabu</option>
+                                <option value="Kamis">Kamis</option>
+                                <option value="Jumat">Jumat</option>
+                                <option value="Sabtu">Sabtu</option>
+                            </select>
+                            <input type="text" id="schedTimeInput" required placeholder="Jam (misal: 07:30 - 09:00)" class="px-3 py-2.5 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white">
+                            <input type="text" id="schedSubjectInput" required placeholder="Nama Mata Pelajaran..." class="px-3 py-2.5 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white">
+                            <input type="text" id="schedNoteInput" placeholder="Keterangan / Nama Guru..." class="px-3 py-2.5 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white">
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow cursor-pointer btn-tap">
+                            Simpan ke Jadwal
+                        </button>
+                    </form>
+
+                    <!-- Filtered Schedule Cards -->
+                    <div id="scheduleListContainer" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Right (5 cols): Exam & Deadline Reminders -->
+                <div class="lg:col-span-5 cyber-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div>
+                        <h2 class="text-xl font-black text-white">Pengingat Ujian &amp; Deadline</h2>
+                        <p class="text-xs text-slate-400">Hitung mundur otomatis ke tanggal ujian atau pengumpulan tugas.</p>
+                    </div>
+
+                    <form id="addReminderForm" class="cyber-subcard rounded-2xl p-3.5 space-y-2.5">
+                        <p class="text-xs font-extrabold text-rose-300">+ Buat Pengingat Baru</p>
+                        <input type="text" id="remTitleInput" required placeholder="Judul Ujian / Tugas (misal: Ulangan Harian Fisika)" class="w-full px-3 py-2.5 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="remSubjectInput" required placeholder="Mata Pelajaran" class="px-3 py-2.5 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white">
+                            <select id="remPriorityInput" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-white">
+                                <option value="Tinggi">Prioritas Tinggi</option>
+                                <option value="Sedang">Prioritas Sedang</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="remDateTimeInput" class="block text-[11px] text-slate-400 mb-1">Tanggal &amp; Waktu Deadline:</label>
+                            <input type="datetime-local" id="remDateTimeInput" required class="w-full px-3 py-2.5 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white">
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow cursor-pointer btn-tap">
+                            Pasang Pengingat
+                        </button>
+                    </form>
+
+                    <div id="remindersListContainer" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 3: ASISTEN AI BELAJAR (100% GRATIS • +15 XP)
+        ===================================================== -->
+        <section id="sec-ai" class="tab-panel hidden space-y-4">
+            <div class="cyber-panel rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-xl sm:text-2xl font-black text-white">Asisten AI Belajar</h2>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">+15 XP / TANYA</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5">100% gratis tanpa batas. Pilih mode belajar dan ajukan pertanyaan apa saja, Bos Zall!</p>
+                    </div>
+                    <button type="button" id="clearChatBtn" class="px-3 py-1.5 rounded-xl cyber-subcard text-xs font-bold text-rose-400 cursor-pointer">
+                        Reset Chat
+                    </button>
+                </div>
+
+                <!-- 5 Smart AI Modes -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" data-mode="qa" class="ai-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer">
+                        Tanya Jawab PR
+                    </button>
+                    <button type="button" data-mode="summary" class="ai-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">
+                        Ringkas Materi
+                    </button>
+                    <button type="button" data-mode="quiz" class="ai-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">
+                        Buat Latihan Soal
+                    </button>
+                    <button type="button" data-mode="simple" class="ai-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">
+                        Jelaskan Konsep Simpel
+                    </button>
+                    <button type="button" data-mode="grammar" class="ai-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">
+                        Terjemahkan &amp; Grammar
+                    </button>
+                </div>
+
+                <!-- Quick Prompt Buttons -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-slate-400 mr-1">Contoh cepat:</span>
+                    <button type="button" data-qmode="qa" data-qtext="Jelaskan rumus dan contoh soal Teorema Pythagoras" class="ai-sample-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold cyber-subcard text-indigo-300 cursor-pointer">
+                        Teorema Pythagoras
+                    </button>
+                    <button type="button" data-qmode="simple" data-qtext="Jelaskan cara kerja fotosintesis dengan bahasa simpel" class="ai-sample-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold cyber-subcard text-emerald-300 cursor-pointer">
+                        Fotosintesis Simpel
+                    </button>
+                    <button type="button" data-qmode="quiz" data-qtext="Buatkan latihan soal Sejarah Kemerdekaan Indonesia" class="ai-sample-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold cyber-subcard text-amber-300 cursor-pointer">
+                        Kuis Sejarah Indonesia
+                    </button>
+                    <button type="button" data-qmode="grammar" data-qtext="Terjemahkan dan cek grammar: Saya selalu berusaha belajar setiap hari agar sukses." class="ai-sample-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold cyber-subcard text-rose-300 cursor-pointer">
+                        Translate &amp; Grammar
+                    </button>
+                </div>
+
+                <!-- Chat Feed -->
+                <div id="aiMessagesFeed" class="cyber-subcard rounded-3xl p-4 h-[360px] sm:h-[400px] overflow-y-auto space-y-3.5">
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center text-xs font-black shrink-0">
+                            AI
+                        </div>
+                        <div class="cyber-panel rounded-2xl rounded-tl-none p-3.5 max-w-[88%] space-y-1">
+                            <p class="text-[11px] font-extrabold text-emerald-400">Credasien AI Tutor • Siap Membantu Bos Zall</p>
+                            <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                                Halo <strong>Bos Zall</strong>! Pilih salah satu mode di atas (Tanya Jawab PR, Ringkas Materi, Buat Latihan Soal, Jelaskan Konsep Simpel, atau Terjemahkan &amp; Grammar) lalu tulis pertanyaanmu. Setiap pertanyaan otomatis menambah <strong>+15 XP</strong>!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Form -->
+                <form id="aiForm" class="flex gap-2">
+                    <input type="text" id="aiUserInput" placeholder="Tulis pertanyaan PR, materi, atau kalimat Bahasa Inggris di sini..." class="flex-1 min-w-0 px-4 py-3.5 rounded-2xl text-xs sm:text-sm bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button type="submit" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold shadow shrink-0 cursor-pointer btn-tap">
+                        Kirim
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 4: RUANG MUSIK (30s PREVIEW JSONP ANTI-ERROR)
+        ===================================================== -->
+        <section id="sec-musik" class="tab-panel hidden space-y-5">
+            <div class="cyber-panel rounded-3xl p-4 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-white">Ruang Musik Belajar</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Preview 30 detik cepat &amp; bebas error di semua HP (via JSONP + Offline Lo-Fi Fallback).</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-600/20 text-indigo-300 border border-indigo-500/30">
+                        30s Preview Mode
+                    </span>
+                </div>
+
+                <!-- Search Form -->
+                <form id="musicForm" class="flex gap-2">
+                    <input type="text" id="musicQueryInput" placeholder="Cari lagu atau penyanyi (Tulus, Raim Laode, Nadin Amizah, Pamungkas, Hindia, Lo-Fi)..." class="flex-1 min-w-0 px-4 py-3 rounded-2xl text-xs sm:text-sm bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button type="submit" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow shrink-0 cursor-pointer btn-tap">
+                        Cari Lagu
+                    </button>
+                </form>
+
+                <!-- Quick Artist Filter Chips -->
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-artist="Tulus" class="music-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer">Tulus</button>
+                    <button type="button" data-artist="Raim Laode" class="music-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Raim Laode</button>
+                    <button type="button" data-artist="Nadin Amizah" class="music-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Nadin Amizah</button>
+                    <button type="button" data-artist="Pamungkas" class="music-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Pamungkas</button>
+                    <button type="button" data-artist="Hindia" class="music-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Hindia</button>
+                    <button type="button" data-artist="Lo-Fi" class="music-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer">Lo-Fi</button>
+                </div>
+
+                <!-- Deck + Search Results Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Active Player Deck -->
+                    <div class="lg:col-span-5 cyber-subcard rounded-3xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center overflow-hidden shadow shrink-0">
+                                <img id="deckCoverImg" src="" alt="Cover Album" class="hidden w-full h-full object-cover">
+                                <svg id="deckFallbackIcon" class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span id="deckBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300">Preview 30s</span>
+                                    <div id="deckEq" class="flex items-end gap-0.5 h-3 text-indigo-400">
+                                        <span class="eq-bar w-0.5 h-3 bg-current rounded-full"></span>
+                                        <span class="eq-bar w-0.5 h-3 bg-current rounded-full"></span>
+                                        <span class="eq-bar w-0.5 h-3 bg-current rounded-full"></span>
+                                        <span class="eq-bar w-0.5 h-3 bg-current rounded-full"></span>
+                                    </div>
+                                </div>
+                                <h3 id="deckTitle" class="font-extrabold text-sm sm:text-base text-white truncate">Pilih Lagu untuk Diputar</h3>
+                                <p id="deckArtist" class="text-xs text-slate-400 truncate">Klik lagu di daftar sebelah kanan</p>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="space-y-1.5">
+                            <input type="range" id="deckSeekRange" min="0" max="100" value="0" aria-label="Durasi Lagu" class="w-full h-1.5 accent-indigo-500 cursor-pointer">
+                            <div class="flex justify-between text-[11px] font-bold text-slate-400 font-mono">
+                                <span id="deckCurTime">0:00</span>
+                                <span>0:30</span>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" id="deckPrevBtn" class="w-10 h-10 rounded-2xl cyber-panel flex items-center justify-center text-white cursor-pointer btn-tap" title="Sebelumnya">
+                                &laquo;
+                            </button>
+                            <button type="button" id="deckPlayBtn" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow cursor-pointer btn-tap">
+                                Putar
+                            </button>
+                            <button type="button" id="deckNextBtn" class="w-10 h-10 rounded-2xl cyber-panel flex items-center justify-center text-white cursor-pointer btn-tap" title="Berikutnya">
+                                &raquo;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Results List -->
+                    <div class="lg:col-span-7 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h4 id="musicListTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Daftar Lagu</h4>
+                            <span id="musicListCount" class="text-[11px] font-bold text-indigo-400">Memuat...</span>
+                        </div>
+                        <div id="musicResultsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 5: POMODORO & TARGET TUGAS
+        ===================================================== -->
+        <section id="sec-pomodoro" class="tab-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Left: Pomodoro Timer -->
+                <div class="lg:col-span-6 cyber-panel rounded-3xl p-6 sm:p-8 text-center space-y-5">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
+                            +50 XP SETIAP SESI FOKUS SELESAI
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black text-white">Pomodoro Focus Timer</h2>
+                        <p class="text-xs text-slate-400 mt-1">Atur waktu belajar fokus dan istirahat teratur.</p>
+                    </div>
+
+                    <div class="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl cyber-subcard">
+                        <button type="button" data-pomo="focus" class="pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer">Fokus 25m</button>
+                        <button type="button" data-pomo="short" class="pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer">Istirahat Pendek 5m</button>
+                        <button type="button" data-pomo="long" class="pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer">Istirahat Panjang 15m</button>
+                    </div>
+
+                    <!-- Circular Progress Ring -->
+                    <div class="relative w-52 h-52 mx-auto flex items-center justify-center">
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="8" fill="transparent" class="text-slate-800" />
+                            <circle id="pomoCircleRing" cx="60" cy="60" r="52" stroke="#10b981" stroke-width="8" stroke-linecap="round" fill="transparent" stroke-dasharray="326.73" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s linear;" />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div id="pomoClockText" class="text-4xl sm:text-5xl font-black tracking-tight font-mono text-white">25:00</div>
+                            <p id="pomoStateLabel" class="text-[11px] font-bold uppercase tracking-widest text-emerald-400 mt-1.5">Siap Fokus</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center gap-3">
+                        <button type="button" id="pomoToggleBtn" class="px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow cursor-pointer btn-tap">
+                            Mulai
+                        </button>
+                        <button type="button" id="pomoResetBtn" class="px-5 py-3.5 rounded-2xl cyber-subcard text-white text-sm font-bold cursor-pointer btn-tap">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Daily Study To-Do List (+20 XP) -->
+                <div class="lg:col-span-6 cyber-panel rounded-3xl p-6 sm:p-8 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl font-black text-white">Target Belajar Harian</h2>
+                            <p class="text-xs text-slate-400">Centang tugas selesai untuk mendapatkan <strong class="text-emerald-400">+20 XP</strong>.</p>
+                        </div>
+                        <span id="todoStatsPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300">0 / 0</span>
+                    </div>
+
+                    <form id="todoForm" class="flex gap-2">
+                        <input type="text" id="todoTextInput" required placeholder="Tambah target tugas hari ini..." class="flex-1 min-w-0 px-4 py-3 rounded-2xl text-xs sm:text-sm bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="submit" class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow shrink-0 cursor-pointer btn-tap">
+                            + Tambah
+                        </button>
+                    </form>
+
+                    <div id="todoItemsBox" class="space-y-2 max-h-[320px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 6: CATATAN & FLASHCARDS 3D
+        ===================================================== -->
+        <section id="sec-catatan" class="tab-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Left: Quick Notes (Create, Edit/View, Delete) -->
+                <div class="lg:col-span-6 cyber-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div>
+                        <h2 class="text-xl font-black text-white">Catatan Cepat Pelajaran</h2>
+                        <p class="text-xs text-slate-400">Simpan, ubah, dan kelola ringkasan materi kapan saja.</p>
+                    </div>
+
+                    <form id="noteForm" class="cyber-subcard rounded-2xl p-3.5 space-y-2.5">
+                        <input type="hidden" id="noteEditId" value="">
+                        <input type="text" id="noteTitleInput" required placeholder="Judul Catatan..." class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-white">
+                        <textarea id="noteContentInput" rows="3" required placeholder="Tulis isi catatan pelajaran di sini..." class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white"></textarea>
+                        <div class="flex gap-2">
+                            <button type="submit" id="noteSaveBtn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow cursor-pointer btn-tap">
+                                Simpan Catatan
+                            </button>
+                            <button type="button" id="noteCancelEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-700 text-white text-xs font-bold cursor-pointer">
+                                Batal
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="notesListBox" class="space-y-2.5 max-h-[320px] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Right: Interactive 3D Flashcards (+10 XP) -->
+                <div class="lg:col-span-6 cyber-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl font-black text-white">Flashcards 3D Interaktif</h2>
+                            <p class="text-xs text-slate-400">Ketuk kartu untuk membalik soal &amp; jawaban (+10 XP saat hafal).</p>
+                        </div>
+                        <span id="fcMasteredCountPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300">0 Hafal</span>
+                    </div>
+
+                    <!-- 3D Flip Card -->
+                    <div id="fcFlipBox" class="flip-perspective cursor-pointer select-none">
+                        <div id="fcInnerCard" class="flip-card-inner">
+                            <div class="flip-face cyber-subcard rounded-3xl p-6 flex flex-col justify-between border border-indigo-500/30">
+                                <div class="flex items-center justify-between">
+                                    <span id="fcCatFront" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-600/25 text-indigo-300">Matematika</span>
+                                    <span id="fcStatusFront" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900 text-slate-300">Pertanyaan</span>
+                                </div>
+                                <p id="fcFrontQuestion" class="text-base sm:text-lg font-extrabold text-center text-white my-4 leading-relaxed"></p>
+                                <p class="text-center text-[11px] text-slate-400">Ketuk kartu untuk melihat jawaban ↻</p>
+                            </div>
+
+                            <div class="flip-face flip-face-back rounded-3xl bg-gradient-to-br from-indigo-600 to-emerald-600 text-white p-6 flex flex-col justify-between shadow-lg">
+                                <div class="flex items-center justify-between">
+                                    <span id="fcCatBack" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/20">Matematika</span>
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/25">Jawaban</span>
+                                </div>
+                                <p id="fcBackAnswer" class="text-base sm:text-lg font-extrabold text-center my-4 leading-relaxed"></p>
+                                <p class="text-center text-[11px] text-indigo-100">Ketuk kartu untuk kembali ke pertanyaan ↺</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" id="fcPrevBtn" class="px-3.5 py-2.5 rounded-2xl cyber-subcard text-xs font-bold text-white cursor-pointer btn-tap">&larr; Sebelumnya</button>
+                        <button type="button" id="fcMasterBtn" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow cursor-pointer btn-tap">
+                            ✓ Tandai Hafal (+10 XP)
+                        </button>
+                        <button type="button" id="fcNextBtn" class="px-3.5 py-2.5 rounded-2xl cyber-subcard text-xs font-bold text-white cursor-pointer btn-tap">Berikutnya &rarr;</button>
+                    </div>
+                    <p id="fcIndexLabel" class="text-center text-xs font-bold text-slate-400">Kartu 1 dari 6</p>
+
+                    <!-- Add New Card Form -->
+                    <form id="fcAddForm" class="pt-3 border-t border-slate-800 space-y-2">
+                        <p class="text-xs font-extrabold text-indigo-300">+ Tambah Kartu Baru</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <input type="text" id="fcNewCat" required placeholder="Mapel (misal: Fisika)" class="px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white">
+                            <input type="text" id="fcNewFront" required placeholder="Pertanyaan..." class="px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white">
+                            <input type="text" id="fcNewBack" required placeholder="Jawaban..." class="px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white">
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow cursor-pointer btn-tap">
+                            Simpan Flashcard
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         PERSISTENT BOTTOM MINI-PLAYER
+    ========================================================= -->
+    <div id="bottomMiniPlayer" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-3xl cyber-panel rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-3">
+        <button type="button" data-goto="musik" class="goto-btn flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center overflow-hidden shrink-0">
+                <img id="miniArtImg" src="" alt="" class="hidden w-full h-full object-cover">
+                <svg id="miniArtIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <div class="min-w-0 flex-1">
+                <p id="miniTitleText" class="text-xs font-extrabold text-white truncate">Ruang Musik Credasien.id</p>
+                <p id="miniArtistText" class="text-[10px] text-slate-400 truncate">Preview 30 detik siap diputar</p>
+            </div>
+        </button>
+
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="miniTogglePlayBtn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow cursor-pointer btn-tap">
+                Putar
+            </button>
+            <button type="button" data-goto="musik" class="goto-btn px-3 py-2 rounded-xl cyber-subcard text-[11px] font-bold text-slate-200 cursor-pointer">
+                Cari
+            </button>
+        </div>
+    </div>
+
+    <!-- HTML5 Audio Element for 30s Preview -->
+    <audio id="audioPreviewPlayer" preload="none"></audio>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // =========================================================
+            // 1. PERSISTENT STATE & GAMIFICATION (STREAK, XP, LEVEL)
+            // =========================================================
+            const STORE_KEY = "credasien_bos_zall_v2";
+
+            const defaultSchedules = [
+                { id: 1, day: "Senin", time: "07:30 - 09:00", subject: "Matematika Wajib", note: "Bab Trigonometri & Aljabar" },
+                { id: 2, day: "Senin", time: "09:30 - 11:00", subject: "Bahasa Inggris", note: "Reading Comprehension & Grammar" },
+                { id: 3, day: "Selasa", time: "07:30 - 09:30", subject: "Fisika", note: "Hukum Newton & Usaha Energi" },
+                { id: 4, day: "Rabu", time: "08:00 - 10:00", subject: "Biologi", note: "Struktur Sel & Metabolisme" },
+                { id: 5, day: "Kamis", time: "07:30 - 09:30", subject: "Kimia", note: "Ikatan Kimia & Stoikiometri" },
+                { id: 6, day: "Jumat", time: "08:00 - 09:30", subject: "Sejarah Indonesia", note: "Pergerakan Nasional & Kemerdekaan" },
+                { id: 7, day: "Sabtu", time: "09:00 - 10:30", subject: "Informatika & Coding", note: "Logika Algoritma & Web" }
+            ];
+
+            function getDefaultFutureDeadline(daysAhead) {
+                const d = new Date(Date.now() + daysAhead * 24 * 60 * 60 * 1000);
+                const pad = function (n) { return String(n).padStart(2, "0"); };
+                return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T08:00";
+            }
+
+            const defaultReminders = [
+                { id: 11, title: "Ulangan Harian Matematika", subject: "Matematika", deadline: getDefaultFutureDeadline(2), priority: "Tinggi", done: false },
+                { id: 12, title: "Kumpulkan Laporan Praktikum Fisika", subject: "Fisika", deadline: getDefaultFutureDeadline(5), priority: "Sedang", done: false }
+            ];
+
+            const defaultFlashcards = [
+                { id: 21, cat: "Matematika", q: "Apa rumus Teorema Pythagoras pada segitiga siku-siku?", a: "a² + b² = c² (c adalah sisi miring / hipotenusa)", mastered: false },
+                { id: 22, cat: "Fisika", q: "Apa bunyi dan rumus Hukum II Newton?", a: "F = m × a (Gaya sama dengan massa dikali percepatan)", mastered: false },
+                { id: 23, cat: "Biologi", q: "Apa fungsi utama organel Mitokondria?", a: "Menghasilkan energi (ATP) melalui proses respirasi seluler.", mastered: false },
+                { id: 24, cat: "Kimia", q: "Apa rumus kimia dari air dan karbon dioksida?", a: "Air = H₂O, Karbon Dioksida = CO₂", mastered: false },
+                { id: 25, cat: "Bahasa Inggris", q: "Apa rumus Present Perfect Tense?", a: "Subject + have/has + Verb 3 (Past Participle)", mastered: false },
+                { id: 26, cat: "Sejarah", q: "Kapan Sumpah Pemuda diikrarkan?", a: "28 Oktober 1928 di Batavia (Jakarta).", mastered: false }
+            ];
+
+            let state = {
+                quoteIndex: 0,
+                streakDays: 1,
+                lastActiveDate: "",
+                xp: 0,
+                schedules: defaultSchedules,
+                reminders: defaultReminders,
+                todos: [
+                    { id: 31, text: "Tanya 1 materi pelajaran ke Asisten AI (+15 XP)", done: false },
+                    { id: 32, text: "Selesaikan 1 sesi fokus Pomodoro 25 menit (+50 XP)", done: false }
+                ],
+                notes: [
+                    { id: 41, title: "Catatan Penting Bos Zall", content: "Gunakan teknik Pomodoro 25 menit fokus + 5 menit istirahat, lalu uji ingatan lewat Flashcards 3D!" }
+                ],
+                flashcards: defaultFlashcards
+            };
+
+            try {
+                const raw = localStorage.getItem(STORE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = Object.assign({}, state, parsed);
+                    if (!Array.isArray(state.schedules)) state.schedules = defaultSchedules;
+                    if (!Array.isArray(state.reminders)) state.reminders = defaultReminders;
+                    if (!Array.isArray(state.todos)) state.todos = [];
+                    if (!Array.isArray(state.notes)) state.notes = [];
+                    if (!Array.isArray(state.flashcards) || !state.flashcards.length) state.flashcards = defaultFlashcards;
+                }
+            } catch (e) {}
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+                } catch (e) {}
+            }
+
+            function showToast(msg) {
+                const container = document.getElementById("toastContainer");
+                const el = document.createElement("div");
+                el.className = "px-4 py-2 rounded-2xl bg-slate-900 text-white text-xs font-extrabold shadow-xl border border-indigo-500/40";
+                el.textContent = msg;
+                container.appendChild(el);
+                setTimeout(function () { el.remove(); }, 2400);
+            }
+
+            // Rank & XP System
+            const rankTitles = [
+                "Pelajar Pemula",
+                "Pejuang Ilmu",
+                "Penjelajah Materi",
+                "Cendekia Muda",
+                "Strategis Belajar",
+                "Master Fokus",
+                "Profesor Bos Zall"
+            ];
+
+            function getRankName(level) {
+                return rankTitles[Math.min(level - 1, rankTitles.length - 1)];
+            }
+
+            function renderXpAndStreakUI() {
+                const level = Math.floor(state.xp / 100) + 1;
+                const currentLevelXp = state.xp % 100;
+                const rank = getRankName(level);
+
+                document.getElementById("hdrStreakCount").textContent = state.streakDays + " Hari";
+                document.getElementById("hdrLevelLabel").textContent = "Lv." + level + " " + rank;
+                document.getElementById("hdrXpLabel").textContent = state.xp + " XP";
+
+                document.getElementById("heroStreakPill").textContent = "🔥 Streak Belajar: " + state.streakDays + " Hari Berturut-Turut";
+                document.getElementById("dashStreakBig").textContent = state.streakDays + " Hari";
+                document.getElementById("dashRankTitle").textContent = "Level " + level + " — " + rank;
+                document.getElementById("dashXpCounter").textContent = currentLevelXp + " / 100 XP (Total: " + state.xp + " XP)";
+                document.getElementById("dashXpBarFill").style.width = currentLevelXp + "%";
+            }
+
+            function awardXp(amount, reason) {
+                const oldLevel = Math.floor(state.xp / 100) + 1;
+                state.xp += amount;
+                const newLevel = Math.floor(state.xp / 100) + 1;
+                saveState();
+                renderXpAndStreakUI();
+                if (newLevel > oldLevel) {
+                    showToast("🎉 NAIK LEVEL! Sekarang Level " + newLevel + " (" + getRankName(newLevel) + ")!");
+                } else {
+                    showToast("+" + amount + " XP • " + reason);
+                }
+            }
+
+            // Daily Streak Tracker
+            (function checkDailyStreak() {
+                const todayStr = new Date().toISOString().slice(0, 10);
+                if (!state.lastActiveDate) {
+                    state.lastActiveDate = todayStr;
+                    state.streakDays = 1;
+                } else if (state.lastActiveDate !== todayStr) {
+                    const prev = new Date(state.lastActiveDate);
+                    const curr = new Date(todayStr);
+                    const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+                    state.streakDays = diffDays === 1 ? (state.streakDays + 1) : 1;
+                    state.lastActiveDate = todayStr;
+                }
+                saveState();
+                renderXpAndStreakUI();
+            })();
+
+            // =========================================================
+            // 2. NAVIGATION, CLOCK & 26 MOTIVATION QUOTES
+            // =========================================================
+            function switchTab(tabName) {
+                document.querySelectorAll(".tab-panel").forEach(function (sec) {
+                    sec.classList.toggle("hidden", sec.id !== "sec-" + tabName);
+                });
+                document.querySelectorAll(".nav-tab").forEach(function (btn) {
+                    const isActive = btn.getAttribute("data-tab") === tabName;
+                    btn.className = isActive
+                        ? "nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow cursor-pointer"
+                        : "nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cyber-subcard text-slate-200 cursor-pointer";
+                });
+            }
+
+            document.querySelectorAll(".nav-tab").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    switchTab(btn.getAttribute("data-tab"));
+                });
+            });
+
+            document.querySelectorAll(".goto-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const target = btn.getAttribute("data-goto");
+                    if (target) switchTab(target);
+                });
+            });
+
+            const daysIndo = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            const monthsIndo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+            function tickClock() {
+                const now = new Date();
+                const pad = function (n) { return String(n).padStart(2, "0"); };
+                document.getElementById("liveClockText").textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+                document.getElementById("liveDateText").textContent = daysIndo[now.getDay()] + ", " + now.getDate() + " " + monthsIndo[now.getMonth()] + " " + now.getFullYear();
+            }
+            tickClock();
+            setInterval(tickClock, 1000);
+
+            const motivationList = [
+                { q: "Masa depan adalah milik mereka yang menyiapkan hari ini dengan sungguh-sungguh.", a: "Malcolm X" },
+                { q: "Success is the sum of small efforts, repeated day in and day out.", a: "Robert Collier" },
+                { q: "Belajar bukan tentang seberapa cepat kamu selesai, tapi seberapa konsisten kamu melangkah.", a: "Credasien.id" },
+                { q: "The secret of getting ahead is getting started.", a: "Mark Twain" },
+                { q: "Orang yang berhenti belajar akan menjadi pemilik masa lalu, orang yang terus belajar akan memiliki masa depan.", a: "Mario Teguh" },
+                { q: "It always seems impossible until it's done.", a: "Nelson Mandela" },
+                { q: "Disiplin kecil yang dilakukan setiap hari akan melahirkan prestasi luar biasa, Bos Zall!", a: "Credasien.id" },
+                { q: "Education is the most powerful weapon which you can use to change the world.", a: "Nelson Mandela" },
+                { q: "Jangan takut salah saat berlatih, karena setiap kesalahan adalah guru terbaikmu.", a: "Credasien.id" },
+                { q: "Don't watch the clock; do what it does. Keep going.", a: "Sam Levenson" },
+                { q: "Ilmu itu dicari dengan ketekunan, bukan ditunggu dengan kemalasan.", a: "Pepatah Nusantara" },
+                { q: "Believe you can and you're halfway there.", a: "Theodore Roosevelt" },
+                { q: "Fokus pada progres satu persen lebih baik setiap hari.", a: "Credasien.id" },
+                { q: "The expert in anything was once a beginner.", a: "Helen Hayes" },
+                { q: "Keberhasilan adalah pertemuan antara persiapan matang dan kesempatan.", a: "Seneca" },
+                { q: "Dream big, start small, act now.", a: "Robin Sharma" },
+                { q: "Tidak ada lift menuju kesuksesan, kamu harus menaiki anak tangganya satu per satu.", a: "Zig Ziglar" },
+                { q: "Your limitation—it's only your imagination.", a: "Unknown" },
+                { q: "Membaca adalah jendela dunia, mencatat adalah kunci mengikat ilmunya.", a: "Credasien.id" },
+                { q: "Push yourself, because no one else is going to do it for you.", a: "Unknown" },
+                { q: "Kelelahan saat belajar bersifat sementara, tapi kebanggaan atas hasilnya bertahan selamanya.", a: "Credasien.id" },
+                { q: "Great things never come from comfort zones.", a: "Neil Strauss" },
+                { q: "Setiap soal sulit yang berhasil kamu pecahkan hari ini membuatmu jauh lebih tangguh.", a: "Credasien.id" },
+                { q: "Stay focused, go after your dreams and keep moving toward your goals.", a: "LL Cool J" },
+                { q: "Hari ini berjuang memahami materi, esok hari menuai hasil terbaik.", a: "Credasien.id" },
+                { q: "Consistency beats intensity when it comes to mastering any subject.", a: "Credasien.id" }
+            ];
+
+            function renderMotivation() {
+                const item = motivationList[state.quoteIndex % motivationList.length];
+                document.getElementById("quoteDisplayText").textContent = item.q;
+                document.getElementById("quoteDisplayAuthor").textContent = "— " + item.a;
+            }
+
+            document.getElementById("btnChangeQuote").addEventListener("click", function () {
+                state.quoteIndex = (state.quoteIndex + 1) % motivationList.length;
+                saveState();
+                renderMotivation();
+            });
+            renderMotivation();
+
+            // =========================================================
+            // 3. JADWAL PELAJARAN & PENGINGAT UJIAN / DEADLINE
+            // =========================================================
+            const todayIndoName = daysIndo[new Date().getDay()];
+            let selectedScheduleDay = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"].includes(todayIndoName) ? todayIndoName : "Senin";
+
+            function selectScheduleDay(dayName) {
+                selectedScheduleDay = dayName;
+                document.getElementById("scheduleDayBadge").textContent = dayName;
+                document.getElementById("schedDayInput").value = dayName;
+                document.querySelectorAll(".day-pill").forEach(function (pill) {
+                    const active = pill.getAttribute("data-day") === dayName;
+                    pill.className = active
+                        ? "day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer"
+                        : "day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer";
+                });
+                renderSchedules();
+            }
+
+            document.querySelectorAll(".day-pill").forEach(function (pill) {
+                pill.addEventListener("click", function () {
+                    selectScheduleDay(pill.getAttribute("data-day"));
+                });
+            });
+
+            function renderSchedules() {
+                // 1. Render Tab 2 filtered day list
+                const container = document.getElementById("scheduleListContainer");
+                container.innerHTML = "";
+                const items = state.schedules.filter(function (s) { return s.day === selectedScheduleDay; });
+
+                if (!items.length) {
+                    container.innerHTML = "<p class=\"text-xs text-slate-400 py-4 text-center\">Belum ada jadwal pelajaran untuk hari " + selectedScheduleDay + ".</p>";
+                } else {
+                    items.forEach(function (item) {
+                        const row = document.createElement("div");
+                        row.className = "cyber-subcard rounded-2xl p-3.5 flex items-center justify-between gap-3";
+
+                        const left = document.createElement("div");
+                        left.className = "min-w-0 flex-1";
+                        const timeTag = document.createElement("span");
+                        timeTag.className = "inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-indigo-600/25 text-indigo-300 mb-1 font-mono";
+                        timeTag.textContent = item.time;
+
+                        const subjEl = document.createElement("h4");
+                        subjEl.className = "text-xs sm:text-sm font-extrabold text-white truncate";
+                        subjEl.textContent = item.subject;
+
+                        const noteEl = document.createElement("p");
+                        noteEl.className = "text-[11px] text-slate-400 truncate";
+                        noteEl.textContent = item.note || "Reguler";
+
+                        left.appendChild(timeTag);
+                        left.appendChild(subjEl);
+                        left.appendChild(noteEl);
+
+                        const delBtn = document.createElement("button");
+                        delBtn.type = "button";
+                        delBtn.className = "px-2.5 py-1.5 rounded-xl text-rose-400 hover:bg-rose-500/15 text-xs font-bold shrink-0 cursor-pointer";
+                        delBtn.textContent = "Hapus";
+                        delBtn.addEventListener("click", function () {
+                            state.schedules = state.schedules.filter(function (s) { return s.id !== item.id; });
+                            saveState();
+                            renderSchedules();
+                            showToast("Jadwal dihapus");
+                        });
+
+                        row.appendChild(left);
+                        row.appendChild(delBtn);
+                        container.appendChild(row);
+                    });
+                }
+
+                // 2. Render Dashboard Today's Schedule Preview
+                const dashBox = document.getElementById("dashTodayScheduleList");
+                dashBox.innerHTML = "";
+                const activeDayForDash = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"].includes(todayIndoName) ? todayIndoName : "Senin";
+                document.getElementById("dashTodayDayName").textContent = todayIndoName === "Minggu" ? "Hari Minggu (Menampilkan Jadwal Senin)" : ("Hari " + todayIndoName);
+
+                const dashItems = state.schedules.filter(function (s) { return s.day === activeDayForDash; });
+                if (!dashItems.length) {
+                    dashBox.innerHTML = "<p class=\"text-xs text-slate-400 py-2\">Tidak ada jadwal tercatat hari ini.</p>";
+                } else {
+                    dashItems.slice(0, 4).forEach(function (it) {
+                        const card = document.createElement("div");
+                        card.className = "cyber-subcard rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2";
+                        const nameSpan = document.createElement("span");
+                        nameSpan.className = "text-xs font-extrabold text-white truncate";
+                        nameSpan.textContent = it.subject;
+                        const timeSpan = document.createElement("span");
+                        timeSpan.className = "text-[11px] font-bold text-indigo-300 font-mono shrink-0";
+                        timeSpan.textContent = it.time;
+                        card.appendChild(nameSpan);
+                        card.appendChild(timeSpan);
+                        dashBox.appendChild(card);
+                    });
+                }
+            }
+
+            document.getElementById("addScheduleForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const day = document.getElementById("schedDayInput").value;
+                const time = document.getElementById("schedTimeInput").value.trim();
+                const subject = document.getElementById("schedSubjectInput").value.trim();
+                const note = document.getElementById("schedNoteInput").value.trim();
+                if (!time || !subject) return;
+
+                state.schedules.push({ id: Date.now(), day: day, time: time, subject: subject, note: note });
+                saveState();
+                document.getElementById("schedTimeInput").value = "";
+                document.getElementById("schedSubjectInput").value = "";
+                document.getElementById("schedNoteInput").value = "";
+                selectScheduleDay(day);
+                showToast("Jadwal pelajaran ditambahkan!");
+            });
+
+            // Reminders & Countdown Calculator
+            function computeCountdownInfo(deadlineStr) {
+                const targetMs = new Date(deadlineStr).getTime();
+                const nowMs = Date.now();
+                if (isNaN(targetMs)) {
+                    return { label: "Jadwal Aktif", badgeClass: "bg-indigo-500/20 text-indigo-300" };
+                }
+                const diffMs = targetMs - nowMs;
+                if (diffMs < 0) {
+                    return { label: "Terlewat", badgeClass: "bg-rose-500/20 text-rose-300 border border-rose-500/30" };
+                }
+                const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+                const days = Math.floor(totalHours / 24);
+                const hours = totalHours % 24;
+                if (days === 0) {
+                    return { label: "Hari Ini! (" + Math.max(1, hours) + " jam lagi)", badgeClass: "bg-amber-500/20 text-amber-300 border border-amber-500/30" };
+                }
+                return { label: days + " hari " + hours + " jam lagi", badgeClass: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" };
+            }
+
+            function renderReminders() {
+                const sorted = state.reminders.slice().sort(function (a, b) {
+                    return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+                });
+
+                // Tab 2 Full Reminders List
+                const box = document.getElementById("remindersListContainer");
+                box.innerHTML = "";
+                if (!sorted.length) {
+                    box.innerHTML = "<p class=\"text-xs text-slate-400 py-4 text-center\">Belum ada pengingat ujian atau deadline.</p>";
+                } else {
+                    sorted.forEach(function (rem) {
+                        const cd = computeCountdownInfo(rem.deadline);
+                        const card = document.createElement("div");
+                        card.className = "cyber-subcard rounded-2xl p-3.5 space-y-2 " + (rem.done ? "opacity-60" : "");
+
+                        const top = document.createElement("div");
+                        top.className = "flex items-start justify-between gap-2";
+
+                        const titleWrap = document.createElement("div");
+                        titleWrap.className = "min-w-0 flex-1";
+                        const h4 = document.createElement("h4");
+                        h4.className = "text-xs sm:text-sm font-extrabold text-white " + (rem.done ? "line-through text-slate-400" : "");
+                        h4.textContent = rem.title;
+                        const sub = document.createElement("p");
+                        sub.className = "text-[11px] text-slate-400 mt-0.5";
+                        sub.textContent = rem.subject + " • Prioritas " + rem.priority;
+                        titleWrap.appendChild(h4);
+                        titleWrap.appendChild(sub);
+
+                        const badge = document.createElement("span");
+                        badge.className = "px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 " + (rem.done ? "bg-slate-700 text-slate-300" : cd.badgeClass);
+                        badge.textContent = rem.done ? "Selesai" : cd.label;
+
+                        top.appendChild(titleWrap);
+                        top.appendChild(badge);
+
+                        const actions = document.createElement("div");
+                        actions.className = "flex items-center justify-end gap-2 pt-1";
+
+                        const doneBtn = document.createElement("button");
+                        doneBtn.type = "button";
+                        doneBtn.className = "px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 text-[11px] font-bold cursor-pointer";
+                        doneBtn.textContent = rem.done ? "Batal Selesai" : "✓ Tandai Selesai";
+                        doneBtn.addEventListener("click", function () {
+                            rem.done = !rem.done;
+                            saveState();
+                            renderReminders();
+                        });
+
+                        const delBtn = document.createElement("button");
+                        delBtn.type = "button";
+                        delBtn.className = "px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold cursor-pointer";
+                        delBtn.textContent = "Hapus";
+                        delBtn.addEventListener("click", function () {
+                            state.reminders = state.reminders.filter(function (r) { return r.id !== rem.id; });
+                            saveState();
+                            renderReminders();
+                            showToast("Pengingat dihapus");
+                        });
+
+                        actions.appendChild(doneBtn);
+                        actions.appendChild(delBtn);
+
+                        card.appendChild(top);
+                        card.appendChild(actions);
+                        box.appendChild(card);
+                    });
+                }
+
+                // Dashboard Nearest Reminders Preview
+                const dashRemBox = document.getElementById("dashRemindersList");
+                dashRemBox.innerHTML = "";
+                const upcoming = sorted.filter(function (r) { return !r.done; }).slice(0, 3);
+                if (!upcoming.length) {
+                    dashRemBox.innerHTML = "<p class=\"text-xs text-slate-400 py-2\">Semua ujian &amp; deadline aman terkendali!</p>";
+                } else {
+                    upcoming.forEach(function (rem) {
+                        const cd = computeCountdownInfo(rem.deadline);
+                        const row = document.createElement("div");
+                        row.className = "cyber-subcard rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2";
+                        const left = document.createElement("div");
+                        left.className = "min-w-0";
+                        const t = document.createElement("p");
+                        t.className = "text-xs font-extrabold text-white truncate";
+                        t.textContent = rem.title;
+                        const s = document.createElement("p");
+                        s.className = "text-[10px] text-slate-400 truncate";
+                        s.textContent = rem.subject;
+                        left.appendChild(t);
+                        left.appendChild(s);
+
+                        const tag = document.createElement("span");
+                        tag.className = "px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 " + cd.badgeClass;
+                        tag.textContent = cd.label;
+
+                        row.appendChild(left);
+                        row.appendChild(tag);
+                        dashRemBox.appendChild(row);
+                    });
+                }
+            }
+
+            document.getElementById("addReminderForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const title = document.getElementById("remTitleInput").value.trim();
+                const subject = document.getElementById("remSubjectInput").value.trim();
+                const priority = document.getElementById("remPriorityInput").value;
+                const deadline = document.getElementById("remDateTimeInput").value;
+                if (!title || !subject || !deadline) return;
+
+                state.reminders.push({ id: Date.now(), title: title, subject: subject, deadline: deadline, priority: priority, done: false });
+                saveState();
+                e.target.reset();
+                renderReminders();
+                showToast("Pengingat ujian/deadline dipasang!");
+            });
+
+            selectScheduleDay(selectedScheduleDay);
+            renderReminders();
+            setInterval(renderReminders, 60000);
+
+            // =========================================================
+            // 4. ASISTEN AI BELAJAR (100% GRATIS • +15 XP)
+            // =========================================================
+            let activeAiMode = "qa";
+
+            const aiModes = {
+                qa: "Tanya Jawab PR",
+                summary: "Ringkas Materi",
+                quiz: "Buat Latihan Soal",
+                simple: "Jelaskan Konsep Simpel",
+                grammar: "Terjemahkan & Grammar"
+            };
+
+            function setAiMode(mode) {
+                if (!aiModes[mode]) return;
+                activeAiMode = mode;
+                document.querySelectorAll(".ai-mode-btn").forEach(function (btn) {
+                    const active = btn.getAttribute("data-mode") === mode;
+                    btn.className = active
+                        ? "ai-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer"
+                        : "ai-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer";
+                });
+            }
+
+            document.querySelectorAll(".ai-mode-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    setAiMode(btn.getAttribute("data-mode"));
+                });
+            });
+
+            function generateAiResponse(promptText, mode) {
+                const q = promptText.trim();
+                const low = q.toLowerCase();
+
+                if (mode === "quiz") {
+                    if (low.includes("sejarah")) {
+                        return "Latihan Soal: Sejarah Kemerdekaan Indonesia\n\n" +
+                            "1. Peristiwa Rengasdengklok pada 16 Agustus 1945 bertujuan untuk...\n" +
+                            "A. Menyusun teks proklamasi di rumah Laksamana Maeda\n" +
+                            "B. Menjauhkan Soekarno-Hatta dari pengaruh Jepang agar segera memproklamasikan kemerdekaan\n" +
+                            "C. Membentuk BPUPKI dan PPKI\n" +
+                            "D. Menyerahkan kekuasaan kepada sekutu\n\n" +
+                            "2. Tokoh yang mengetik naskah Proklamasi Kemerdekaan Indonesia adalah...\n" +
+                            "A. Ahmad Soebardjo\nB. Sayuti Melik\nC. Sukarni\nD. Fatmawati\n\n" +
+                            "3. Organisasi pergerakan nasional pertama yang berdiri pada 20 Mei 1908 adalah...\n" +
+                            "A. Budi Utomo\nB. Sarekat Islam\nC. Indische Partij\nD. Muhammadiyah\n\n" +
+                            "Kunci & Pembahasan:\n" +
+                            "• 1: B — Golongan muda mendesak proklamasi segera dilakukan oleh bangsa Indonesia sendiri.\n" +
+                            "• 2: B — Sayuti Melik mengetik naskah proklamasi dengan beberapa penyempurnaan ejaan.\n" +
+                            "• 3: A — Budi Utomo dipelopori Dr. Sutomo & mahasiswa STOVIA.";
+                    }
+                    return "Latihan Soal Otomatis: " + q + "\n\n" +
+                        "1. Apa konsep inti yang menjadi dasar dari \"" + q + "\"?\n" +
+                        "A. Prinsip fundamental yang menjelaskan hubungan antarvariabel utama\n" +
+                        "B. Sekadar istilah tanpa penerapan dalam kehidupan nyata\n" +
+                        "C. Aturan acak yang berubah setiap saat\n" +
+                        "D. Kesimpulan tanpa dasar teori\n\n" +
+                        "2. Langkah paling tepat saat menyelesaikan soal terkait \"" + q + "\" adalah...\n" +
+                        "A. Mencatat data yang diketahui, menentukan rumus/konsep, lalu menghitung secara runtut\n" +
+                        "B. Langsung menebak jawaban tanpa membaca syarat soal\n" +
+                        "C. Mengabaikan satuan dan definisi\n" +
+                        "D. Menghafal angka tanpa memahami alurnya\n\n" +
+                        "Kunci Jawaban: 1. A | 2. A\n" +
+                        "Tips Bos Zall: Coba jawab sendiri dulu sebelum mencocokkan kunci jawaban!";
+                }
+
+                if (mode === "summary") {
+                    const parts = q.split(/[.!?]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+                    if (parts.length > 1) {
+                        return "Ringkasan Materi Inti untuk Bos Zall:\n\n" +
+                            parts.slice(0, 5).map(function (s) { return "• " + s + "."; }).join("\n") +
+                            "\n\nKesimpulan: Kuasai kata kunci utama pada setiap poin di atas agar mudah diingat saat ujian.";
+                    }
+                    return "Ringkasan Materi: " + q + "\n\n" +
+                        "• Definisi Utama: Memahami pengertian dasar dan ruang lingkup dari \"" + q + "\".\n" +
+                        "• Komponen Penting: Mengidentifikasi faktor-faktor utama yang memengaruhi prosesnya.\n" +
+                        "• Penerapan Nyata: Menghubungkan konsep teori dengan contoh soal dan peristiwa sehari-hari.";
+                }
+
+                if (mode === "simple") {
+                    if (low.includes("fotosintesis")) {
+                        return "Penjelasan Simpel: Fotosintesis\n\n" +
+                            "Bayangkan daun tumbuhan itu seperti DAPUR KECIL!\n" +
+                            "1. Bahannya: Air dari akar + Gas CO₂ dari udara.\n" +
+                            "2. Kompornya: Cahaya matahari yang ditangkap zat hijau daun (klorofil).\n" +
+                            "3. Masakannya: Gula (glukosa) buat makanan tumbuhan + Gas Oksigen (O₂) segar buat kita bernapas!";
+                    }
+                    return "Penjelasan Simpel: " + q + "\n\n" +
+                        "Bayangkan \"" + q + "\" seperti menyusun balok LEGO:\n" +
+                        "• Setiap bagian punya peran masing-masing yang saling terhubung.\n" +
+                        "• Jika satu bagian bekerja sesuai aturannya, hasil akhirnya akan terbentuk dengan rapi dan bisa diprediksi.\n" +
+                        "• Intinya, pahami dulu pondasi dasarnya sebelum masuk ke bagian yang lebih rumit!";
+                }
+
+                if (mode === "grammar") {
+                    if (low.includes("selalu berusaha") || low.includes("belajar setiap hari")) {
+                        return "Terjemahan & Analisis Grammar:\n\n" +
+                            "• Kalimat Asli: \"" + q + "\"\n" +
+                            "• Terjemahan Natural (EN): \"I always strive to study every day in order to succeed.\"\n" +
+                            "• Alternatif Simpel: \"I always try to study every day to be successful.\"\n\n" +
+                            "Catatan Grammar:\n" +
+                            "• 'Always' diletakkan sebelum kata kerja utama ('try' / 'strive') dalam Present Simple Tense.\n" +
+                            "• 'Every day' (dua kata) berarti 'setiap hari', sedangkan 'everyday' (satu kata) adalah kata sifat.";
+                    }
+                    const isEn = /\b(the|is|are|am|have|has|will|can|study|learn|to|for|with)\b/i.test(q);
+                    if (isEn) {
+                        return "Cek Grammar & Terjemahan (EN -> ID):\n\n" +
+                            "• Input: \"" + q + "\"\n" +
+                            "• Evaluasi Grammar: Struktur kalimat sudah jelas. Pastikan kesesuaian tenses (waktu) dan kata kerja (Verb).\n" +
+                            "• Makna Bahasa Indonesia: Kalimat tersebut menyatakan gagasan utama secara sopan dan runtut.";
+                    }
+                    return "Terjemahan & Grammar Helper (ID -> EN):\n\n" +
+                        "• Input: \"" + q + "\"\n" +
+                        "• Panduan Struktur: Gunakan Subject + Verb 1 (s/es) untuk menyatakan kebiasaan atau fakta umum, serta Subject + am/is/are + Verb-ing untuk kegiatan yang sedang berlangsung.";
+                }
+
+                // Default Mode: "qa"
+                if (low.includes("pythagoras")) {
+                    return "Pembahasan Lengkap: Teorema Pythagoras\n\n" +
+                        "• Rumus Utama: a² + b² = c²\n" +
+                        "  (a dan b = sisi siku-siku, c = sisi miring / hipotenusa)\n\n" +
+                        "• Contoh Soal:\n" +
+                        "  Sebuah segitiga siku-siku memiliki alas a = 6 cm dan tinggi b = 8 cm. Berapa sisi miring c?\n" +
+                        "  Jawab:\n" +
+                        "  c² = 6² + 8²\n" +
+                        "  c² = 36 + 64 = 100\n" +
+                        "  c = √100 = 10 cm.";
+                }
+
+                return "Pembahasan Langkah demi Langkah: " + q + "\n\n" +
+                    "1. Identifikasi Konsep: Tentukan hukum, rumus, atau definisi utama yang berkaitan dengan \"" + q + "\".\n" +
+                    "2. Susun Langkah Penyelesaian: Tuliskan data yang diketahui secara sistematis sebelum melakukan perhitungan atau analisis.\n" +
+                    "3. Verifikasi Hasil: Pastikan jawaban akhir sudah menjawab inti pertanyaan dengan satuan yang tepat.\n\n" +
+                    "Silakan tulis detail angka atau teksnya jika ingin dibahas lebih spesifik, Bos Zall!";
+            }
+
+            function appendAiBubble(sender, text, modeTitle) {
+                const feed = document.getElementById("aiMessagesFeed");
+                const row = document.createElement("div");
+
+                if (sender === "user") {
+                    row.className = "flex items-start justify-end gap-2.5";
+                    const box = document.createElement("div");
+                    box.className = "rounded-2xl rounded-tr-none bg-indigo-600 text-white p-3.5 max-w-[85%] shadow";
+                    const p = document.createElement("p");
+                    p.className = "text-xs sm:text-sm leading-relaxed whitespace-pre-line";
+                    p.textContent = text;
+                    box.appendChild(p);
+                    row.appendChild(box);
+                } else {
+                    row.className = "flex items-start gap-2.5";
+                    const av = document.createElement("div");
+                    av.className = "w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center text-xs font-black shrink-0";
+                    av.textContent = "AI";
+
+                    const box = document.createElement("div");
+                    box.className = "cyber-panel rounded-2xl rounded-tl-none p-3.5 max-w-[88%] space-y-1.5";
+                    const head = document.createElement("p");
+                    head.className = "text-[11px] font-extrabold text-emerald-400";
+                    head.textContent = "Credasien AI • " + modeTitle;
+
+                    const body = document.createElement("p");
+                    body.className = "text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-pre-line";
+                    body.textContent = text;
+
+                    box.appendChild(head);
+                    box.appendChild(body);
+                    row.appendChild(av);
+                    row.appendChild(box);
+                }
+
+                feed.appendChild(row);
+                feed.scrollTop = feed.scrollHeight;
+            }
+
+            function sendAiPrompt(text) {
+                const clean = (text || "").trim();
+                if (!clean) return;
+                const modeLabel = aiModes[activeAiMode];
+                appendAiBubble("user", clean, modeLabel);
+                const reply = generateAiResponse(clean, activeAiMode);
+                appendAiBubble("ai", reply, modeLabel);
+                awardXp(15, "Bertanya ke Asisten AI");
+            }
+
+            document.getElementById("aiForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const inp = document.getElementById("aiUserInput");
+                const val = inp.value;
+                if (!val.trim()) return;
+                inp.value = "";
+                sendAiPrompt(val);
+            });
+
+            document.querySelectorAll(".ai-sample-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const m = btn.getAttribute("data-qmode");
+                    const t = btn.getAttribute("data-qtext");
+                    if (m) setAiMode(m);
+                    if (t) sendAiPrompt(t);
+                });
+            });
+
+            document.getElementById("clearChatBtn").addEventListener("click", function () {
+                const feed = document.getElementById("aiMessagesFeed");
+                feed.innerHTML = "";
+                appendAiBubble("ai", "Chat dibersihkan! Silakan tulis pertanyaan berikutnya, Bos Zall.", aiModes[activeAiMode]);
+            });
+
+            // =========================================================
+            // 5. RUANG MUSIK (JSONP iTunes 30s + OFFLINE LO-FI SYNTH)
+            // =========================================================
+            const offlineCatalog = [
+                { trackName: "Hati-Hati di Jalan", artistName: "Tulus", artworkUrl100: "", previewUrl: "" },
+                { trackName: "Komang", artistName: "Raim Laode", artworkUrl100: "", previewUrl: "" },
+                { trackName: "Bertaut", artistName: "Nadin Amizah", artworkUrl100: "", previewUrl: "" },
+                { trackName: "To the Bone", artistName: "Pamungkas", artworkUrl100: "", previewUrl: "" },
+                { trackName: "Evaluasi", artistName: "Hindia", artworkUrl100: "", previewUrl: "" },
+                { trackName: "Midnight Lo-Fi Study", artistName: "Credasien Synth", artworkUrl100: "", previewUrl: "" }
+            ];
+
+            let songList = [];
+            let activeSongIdx = -1;
+            const audioEl = document.getElementById("audioPreviewPlayer");
+
+            let lofiCtx = null;
+            let lofiTimer = null;
+            let lofiElapsed = 0;
+
+            function stopLofiFallback() {
+                if (lofiTimer) clearInterval(lofiTimer);
+                lofiTimer = null;
+                lofiElapsed = 0;
+            }
+
+            function startLofiFallback() {
+                stopLofiFallback();
+                try {
+                    if (!lofiCtx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        lofiCtx = new AC();
+                    }
+                    if (lofiCtx.state === "suspended") lofiCtx.resume();
+                } catch (e) {}
+
+                const chords = [
+                    [261.63, 329.63, 392.00],
+                    [220.00, 261.63, 329.63],
+                    [174.61, 220.00, 261.63],
+                    [196.00, 246.94, 293.66]
+                ];
+                let step = 0;
+
+                function triggerChord() {
+                    if (!lofiCtx) return;
+                    const now = lofiCtx.currentTime;
+                    chords[step % chords.length].forEach(function (freq) {
+                        const osc = lofiCtx.createOscillator();
+                        const gain = lofiCtx.createGain();
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.001, now);
+                        gain.gain.linearRampToValueAtTime(0.035, now + 0.2);
+                        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.8);
+                        osc.connect(gain);
+                        gain.connect(lofiCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 1.9);
+                    });
+                    step++;
+                }
+
+                triggerChord();
+                syncPlayerVisuals(true);
+                lofiTimer = setInterval(function () {
+                    lofiElapsed++;
+                    if (lofiElapsed % 2 === 0) triggerChord();
+                    document.getElementById("deckCurTime").textContent = "0:" + String(lofiElapsed).padStart(2, "0");
+                    document.getElementById("deckSeekRange").value = String(Math.round((lofiElapsed / 30) * 100));
+                    if (lofiElapsed >= 30) {
+                        stopLofiFallback();
+                        syncPlayerVisuals(false);
+                        document.getElementById("deckCurTime").textContent = "0:00";
+                        document.getElementById("deckSeekRange").value = "0";
+                    }
+                }, 1000);
+            }
+
+            function syncPlayerVisuals(playing) {
+                document.getElementById("deckPlayBtn").textContent = playing ? "Jeda" : "Putar";
+                document.getElementById("miniTogglePlayBtn").textContent = playing ? "Jeda" : "Putar";
+                document.getElementById("deckEq").classList.toggle("eq-active", playing);
+                document.getElementById("deckBadge").textContent = playing ? "Diputar • 30s" : "Preview 30s";
+            }
+
+            function setCoverArt(url) {
+                const dImg = document.getElementById("deckCoverImg");
+                const dIcon = document.getElementById("deckFallbackIcon");
+                const mImg = document.getElementById("miniArtImg");
+                const mIcon = document.getElementById("miniArtIcon");
+
+                if (url) {
+                    dImg.src = url.replace("100x100bb", "300x300bb");
+                    dImg.onerror = function () { dImg.classList.add("hidden"); dIcon.classList.remove("hidden"); };
+                    dImg.classList.remove("hidden");
+                    dIcon.classList.add("hidden");
+
+                    mImg.src = url;
+                    mImg.onerror = function () { mImg.classList.add("hidden"); mIcon.classList.remove("hidden"); };
+                    mImg.classList.remove("hidden");
+                    mIcon.classList.add("hidden");
+                } else {
+                    dImg.classList.add("hidden");
+                    dIcon.classList.remove("hidden");
+                    mImg.classList.add("hidden");
+                    mIcon.classList.remove("hidden");
+                }
+            }
+
+            function renderSongs() {
+                const listBox = document.getElementById("musicResultsList");
+                listBox.innerHTML = "";
+                document.getElementById("musicListCount").textContent = songList.length + " Lagu";
+
+                songList.forEach(function (song, idx) {
+                    const active = idx === activeSongIdx;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "flex items-center gap-3 p-2.5 rounded-2xl text-left transition cursor-pointer btn-tap " +
+                        (active ? "bg-indigo-600 text-white shadow" : "cyber-subcard hover:border-indigo-500/60");
+
+                    const art = document.createElement("div");
+                    art.className = "w-11 h-11 rounded-xl bg-slate-800 flex items-center justify-center overflow-hidden shrink-0";
+                    if (song.artworkUrl100) {
+                        const img = document.createElement("img");
+                        img.src = song.artworkUrl100;
+                        img.alt = "";
+                        img.className = "w-full h-full object-cover";
+                        img.onerror = function () { art.textContent = "♫"; };
+                        art.appendChild(img);
+                    } else {
+                        art.textContent = "♫";
+                    }
+
+                    const info = document.createElement("div");
+                    info.className = "min-w-0 flex-1";
+                    const t = document.createElement("p");
+                    t.className = "text-xs font-extrabold truncate";
+                    t.textContent = song.trackName;
+                    const a = document.createElement("p");
+                    a.className = "text-[11px] truncate " + (active ? "text-indigo-100" : "text-slate-400");
+                    a.textContent = song.artistName;
+                    info.appendChild(t);
+                    info.appendChild(a);
+
+                    const tag = document.createElement("span");
+                    tag.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 " +
+                        (active ? "bg-white/20 text-white" : "bg-slate-900 text-indigo-300");
+                    tag.textContent = "0:30";
+
+                    btn.appendChild(art);
+                    btn.appendChild(info);
+                    btn.appendChild(tag);
+                    btn.addEventListener("click", function () {
+                        playSongByIndex(idx);
+                    });
+                    listBox.appendChild(btn);
+                });
+            }
+
+            function playSongByIndex(idx) {
+                if (idx < 0 || idx >= songList.length) return;
+                activeSongIdx = idx;
+                const song = songList[idx];
+
+                stopLofiFallback();
+                audioEl.pause();
+                audioEl.currentTime = 0;
+
+                document.getElementById("deckTitle").textContent = song.trackName;
+                document.getElementById("deckArtist").textContent = song.artistName;
+                document.getElementById("miniTitleText").textContent = song.trackName;
+                document.getElementById("miniArtistText").textContent = song.artistName + " • Preview 30s";
+                document.getElementById("deckCurTime").textContent = "0:00";
+                document.getElementById("deckSeekRange").value = "0";
+                setCoverArt(song.artworkUrl100 || "");
+                renderSongs();
+
+                if (song.previewUrl) {
+                    audioEl.src = song.previewUrl;
+                    audioEl.play().then(function () {
+                        syncPlayerVisuals(true);
+                    }).catch(function () {
+                        startLofiFallback();
+                    });
+                } else {
+                    startLofiFallback();
+                }
+            }
+
+            function togglePlayPause() {
+                if (activeSongIdx < 0 && songList.length > 0) {
+                    playSongByIndex(0);
+                    return;
+                }
+                const song = songList[activeSongIdx];
+                if (!song) return;
+
+                if (song.previewUrl && audioEl.src) {
+                    if (audioEl.paused) {
+                        audioEl.play().then(function () { syncPlayerVisuals(true); }).catch(function () {});
+                    } else {
+                        audioEl.pause();
+                        syncPlayerVisuals(false);
+                    }
+                } else {
+                    if (lofiTimer) {
+                        stopLofiFallback();
+                        syncPlayerVisuals(false);
+                    } else {
+                        startLofiFallback();
+                    }
+                }
+            }
+
+            audioEl.addEventListener("timeupdate", function () {
+                const dur = audioEl.duration && isFinite(audioEl.duration) ? audioEl.duration : 30;
+                const cur = audioEl.currentTime || 0;
+                const sec = Math.min(30, Math.floor(cur));
+                document.getElementById("deckCurTime").textContent = "0:" + String(sec).padStart(2, "0");
+                document.getElementById("deckSeekRange").value = String(Math.min(100, Math.round((cur / dur) * 100)));
+            });
+
+            audioEl.addEventListener("ended", function () {
+                syncPlayerVisuals(false);
+                document.getElementById("deckCurTime").textContent = "0:00";
+                document.getElementById("deckSeekRange").value = "0";
+            });
+
+            document.getElementById("deckSeekRange").addEventListener("input", function (e) {
+                if (audioEl.src && audioEl.duration && isFinite(audioEl.duration)) {
+                    audioEl.currentTime = (Number(e.target.value) / 100) * audioEl.duration;
+                }
+            });
+
+            document.getElementById("deckPlayBtn").addEventListener("click", togglePlayPause);
+            document.getElementById("miniTogglePlayBtn").addEventListener("click", togglePlayPause);
+
+            document.getElementById("deckPrevBtn").addEventListener("click", function () {
+                if (!songList.length) return;
+                playSongByIndex((activeSongIdx - 1 + songList.length) % songList.length);
+            });
+
+            document.getElementById("deckNextBtn").addEventListener("click", function () {
+                if (!songList.length) return;
+                playSongByIndex((activeSongIdx + 1) % songList.length);
+            });
+
+            function fetchSongsViaJsonp(query) {
+                const clean = (query || "").trim();
+                if (!clean) return;
+                document.getElementById("musicListTitle").textContent = "Hasil: " + clean;
+                document.getElementById("musicListCount").textContent = "Mencari...";
+
+                const cbName = "credasienItunesCb_" + Date.now();
+                const scriptTag = document.createElement("script");
+                let done = false;
+
+                const timer = setTimeout(function () {
+                    if (done) return;
+                    done = true;
+                    delete window[cbName];
+                    scriptTag.remove();
+                    songList = offlineCatalog.slice();
+                    activeSongIdx = -1;
+                    renderSongs();
+                }, 5000);
+
+                window[cbName] = function (payload) {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    scriptTag.remove();
+
+                    const rawList = (payload && Array.isArray(payload.results)) ? payload.results : [];
+                    const valid = rawList.filter(function (item) {
+                        return item && item.trackName && item.previewUrl;
+                    }).map(function (item) {
+                        return {
+                            trackName: item.trackName,
+                            artistName: item.artistName || clean,
+                            artworkUrl100: item.artworkUrl100 || "",
+                            previewUrl: item.previewUrl
+                        };
+                    });
+
+                    songList = valid.length ? valid : offlineCatalog.slice();
+                    activeSongIdx = -1;
+                    renderSongs();
+                };
+
+                scriptTag.onerror = function () {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    scriptTag.remove();
+                    songList = offlineCatalog.slice();
+                    activeSongIdx = -1;
+                    renderSongs();
+                };
+
+                scriptTag.src = "https://itunes.apple.com/search?term=" + encodeURIComponent(clean) + "&media=music&entity=song&limit=12&callback=" + cbName;
+                document.body.appendChild(scriptTag);
+            }
+
+            document.getElementById("musicForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                fetchSongsViaJsonp(document.getElementById("musicQueryInput").value);
+            });
+
+            document.querySelectorAll(".music-chip").forEach(function (chip) {
+                chip.addEventListener("click", function () {
+                    document.querySelectorAll(".music-chip").forEach(function (c) {
+                        c.className = c === chip
+                            ? "music-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer"
+                            : "music-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold cyber-subcard text-slate-200 cursor-pointer";
+                    });
+                    const artist = chip.getAttribute("data-artist");
+                    document.getElementById("musicQueryInput").value = artist;
+                    fetchSongsViaJsonp(artist);
+                });
+            });
+
+            fetchSongsViaJsonp("Tulus");
+
+            // =========================================================
+            // 6. POMODORO & DAILY TARGET TASKS (+50 XP / +20 XP)
+            // =========================================================
+            let pomoTotal = 25 * 60;
+            let pomoLeft = pomoTotal;
+            let pomoTimer = null;
+            let pomoKind = "focus";
+            const RING_LEN = 326.73;
+
+            function playSoftBell() {
+                try {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    const ctx = new AC();
+                    [523.25, 659.25, 783.99].forEach(function (freq, i) {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
+                        gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.16);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.7);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(ctx.currentTime + i * 0.16);
+                        osc.stop(ctx.currentTime + i * 0.16 + 0.75);
+                    });
+                } catch (e) {}
+            }
+
+            function renderPomo() {
+                const m = Math.floor(pomoLeft / 60);
+                const s = pomoLeft % 60;
+                document.getElementById("pomoClockText").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+                const ratio = pomoTotal > 0 ? (1 - pomoLeft / pomoTotal) : 0;
+                document.getElementById("pomoCircleRing").style.strokeDashoffset = String(RING_LEN * ratio);
+            }
+
+            function stopPomo() {
+                if (pomoTimer) clearInterval(pomoTimer);
+                pomoTimer = null;
+                document.getElementById("pomoToggleBtn").textContent = "Mulai";
+            }
+
+            document.querySelectorAll(".pomo-mode-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    stopPomo();
+                    pomoKind = btn.getAttribute("data-pomo");
+                    const mins = pomoKind === "focus" ? 25 : (pomoKind === "short" ? 5 : 15);
+                    pomoTotal = mins * 60;
+                    pomoLeft = pomoTotal;
+                    document.getElementById("pomoStateLabel").textContent = pomoKind === "focus" ? "Siap Fokus" : "Waktu Istirahat";
+                    document.querySelectorAll(".pomo-mode-btn").forEach(function (b) {
+                        b.className = b === btn
+                            ? "pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer"
+                            : "pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer";
+                    });
+                    renderPomo();
+                });
+            });
+
+            document.getElementById("pomoToggleBtn").addEventListener("click", function () {
+                if (pomoTimer) {
+                    stopPomo();
+                    document.getElementById("pomoStateLabel").textContent = "Dijeda";
+                    return;
+                }
+                document.getElementById("pomoToggleBtn").textContent = "Jeda";
+                document.getElementById("pomoStateLabel").textContent = pomoKind === "focus" ? "Sedang Fokus..." : "Istirahat...";
+                pomoTimer = setInterval(function () {
+                    pomoLeft--;
+                    renderPomo();
+                    if (pomoLeft <= 0) {
+                        stopPomo();
+                        playSoftBell();
+                        if (pomoKind === "focus") {
+                            const todayStr = new Date().toISOString().slice(0, 10);
+                            state.lastActiveDate = todayStr;
+                            awardXp(50, "Sesi Pomodoro Fokus Selesai!");
+                        } else {
+                            showToast("Waktu istirahat selesai! Siap fokus lagi, Bos Zall.");
+                        }
+                        pomoLeft = pomoTotal;
+                        document.getElementById("pomoStateLabel").textContent = "Selesai!";
+                        renderPomo();
+                    }
+                }, 1000);
+            });
+
+            document.getElementById("pomoResetBtn").addEventListener("click", function () {
+                stopPomo();
+                pomoLeft = pomoTotal;
+                document.getElementById("pomoStateLabel").textContent = "Siap Fokus";
+                renderPomo();
+            });
+            renderPomo();
+
+            // Daily Target Tasks (+20 XP)
+            function renderTodos() {
+                const box = document.getElementById("todoItemsBox");
+                box.innerHTML = "";
+                const doneCnt = state.todos.filter(function (t) { return t.done; }).length;
+                document.getElementById("todoStatsPill").textContent = doneCnt + " / " + state.todos.length;
+
+                if (!state.todos.length) {
+                    box.innerHTML = "<p class=\"text-xs text-slate-400 py-4 text-center\">Belum ada target belajar harian.</p>";
+                    return;
+                }
+
+                state.todos.forEach(function (t) {
+                    const row = document.createElement("div");
+                    row.className = "cyber-subcard rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2";
+
+                    const label = document.createElement("label");
+                    label.className = "flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer";
+                    const cb = document.createElement("input");
+                    cb.type = "checkbox";
+                    cb.checked = Boolean(t.done);
+                    cb.className = "w-4 h-4 accent-emerald-500 rounded shrink-0 cursor-pointer";
+                    cb.addEventListener("change", function () {
+                        const wasDone = t.done;
+                        t.done = cb.checked;
+                        saveState();
+                        renderTodos();
+                        if (!wasDone && t.done) {
+                            awardXp(20, "Target Tugas Selesai!");
+                        }
+                    });
+
+                    const span = document.createElement("span");
+                    span.className = "text-xs sm:text-sm font-semibold truncate " + (t.done ? "line-through text-slate-500" : "text-white");
+                    span.textContent = t.text;
+                    label.appendChild(cb);
+                    label.appendChild(span);
+
+                    const del = document.createElement("button");
+                    del.type = "button";
+                    del.className = "px-2 py-1 rounded-lg text-rose-400 hover:bg-rose-500/15 text-xs font-bold shrink-0 cursor-pointer";
+                    del.textContent = "Hapus";
+                    del.addEventListener("click", function () {
+                        state.todos = state.todos.filter(function (x) { return x.id !== t.id; });
+                        saveState();
+                        renderTodos();
+                    });
+
+                    row.appendChild(label);
+                    row.appendChild(del);
+                    box.appendChild(row);
+                });
+            }
+
+            document.getElementById("todoForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const inp = document.getElementById("todoTextInput");
+                const txt = inp.value.trim();
+                if (!txt) return;
+                state.todos.unshift({ id: Date.now(), text: txt, done: false });
+                saveState();
+                inp.value = "";
+                renderTodos();
+                showToast("Tugas ditambahkan!");
+            });
+            renderTodos();
+
+            // =========================================================
+            // 7. CATATAN CEPAT & FLASHCARDS 3D (+10 XP)
+            // =========================================================
+            function renderNotes() {
+                const box = document.getElementById("notesListBox");
+                box.innerHTML = "";
+                if (!state.notes.length) {
+                    box.innerHTML = "<p class=\"text-xs text-slate-400 py-4 text-center\">Belum ada catatan tersimpan.</p>";
+                    return;
+                }
+
+                state.notes.forEach(function (n) {
+                    const card = document.createElement("div");
+                    card.className = "cyber-subcard rounded-2xl p-3.5 space-y-1.5";
+
+                    const top = document.createElement("div");
+                    top.className = "flex items-center justify-between gap-2";
+                    const h4 = document.createElement("h4");
+                    h4.className = "text-xs sm:text-sm font-extrabold text-white truncate";
+                    h4.textContent = n.title;
+
+                    const btns = document.createElement("div");
+                    btns.className = "flex items-center gap-1.5 shrink-0";
+
+                    const editBtn = document.createElement("button");
+                    editBtn.type = "button";
+                    editBtn.className = "px-2 py-1 rounded-lg bg-indigo-600/20 text-indigo-300 text-[11px] font-bold cursor-pointer";
+                    editBtn.textContent = "Edit";
+                    editBtn.addEventListener("click", function () {
+                        document.getElementById("noteEditId").value = String(n.id);
+                        document.getElementById("noteTitleInput").value = n.title;
+                        document.getElementById("noteContentInput").value = n.content;
+                        document.getElementById("noteSaveBtn").textContent = "Perbarui Catatan";
+                        document.getElementById("noteCancelEditBtn").classList.remove("hidden");
+                    });
+
+                    const delBtn = document.createElement("button");
+                    delBtn.type = "button";
+                    delBtn.className = "px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold cursor-pointer";
+                    delBtn.textContent = "Hapus";
+                    delBtn.addEventListener("click", function () {
+                        state.notes = state.notes.filter(function (item) { return item.id !== n.id; });
+                        saveState();
+                        renderNotes();
+                        showToast("Catatan dihapus");
+                    });
+
+                    btns.appendChild(editBtn);
+                    btns.appendChild(delBtn);
+                    top.appendChild(h4);
+                    top.appendChild(btns);
+
+                    const p = document.createElement("p");
+                    p.className = "text-xs text-slate-300 whitespace-pre-line leading-relaxed";
+                    p.textContent = n.content;
+
+                    card.appendChild(top);
+                    card.appendChild(p);
+                    box.appendChild(card);
+                });
+            }
+
+            document.getElementById("noteCancelEditBtn").addEventListener("click", function () {
+                document.getElementById("noteEditId").value = "";
+                document.getElementById("noteForm").reset();
+                document.getElementById("noteSaveBtn").textContent = "Simpan Catatan";
+                document.getElementById("noteCancelEditBtn").classList.add("hidden");
+            });
+
+            document.getElementById("noteForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const editId = document.getElementById("noteEditId").value;
+                const title = document.getElementById("noteTitleInput").value.trim();
+                const content = document.getElementById("noteContentInput").value.trim();
+                if (!title || !content) return;
+
+                if (editId) {
+                    const target = state.notes.find(function (n) { return String(n.id) === editId; });
+                    if (target) {
+                        target.title = title;
+                        target.content = content;
+                    }
+                    document.getElementById("noteEditId").value = "";
+                    document.getElementById("noteSaveBtn").textContent = "Simpan Catatan";
+                    document.getElementById("noteCancelEditBtn").classList.add("hidden");
+                    showToast("Catatan diperbarui!");
+                } else {
+                    state.notes.unshift({ id: Date.now(), title: title, content: content });
+                    showToast("Catatan baru disimpan!");
+                }
+                saveState();
+                e.target.reset();
+                renderNotes();
+            });
+            renderNotes();
+
+            // 3D Flashcards (+10 XP)
+            let fcIdx = 0;
+            let fcFlipped = false;
+
+            function renderFlashcard() {
+                const cards = state.flashcards;
+                const masteredTotal = cards.filter(function (c) { return c.mastered; }).length;
+                document.getElementById("fcMasteredCountPill").textContent = masteredTotal + " Hafal";
+
+                if (!cards.length) {
+                    document.getElementById("fcFrontQuestion").textContent = "Belum ada flashcard.";
+                    document.getElementById("fcBackAnswer").textContent = "Tambahkan kartu baru di bawah.";
+                    document.getElementById("fcIndexLabel").textContent = "0 / 0";
+                    return;
+                }
+
+                if (fcIdx >= cards.length) fcIdx = 0;
+                const c = cards[fcIdx];
+                document.getElementById("fcCatFront").textContent = c.cat;
+                document.getElementById("fcCatBack").textContent = c.cat;
+                document.getElementById("fcStatusFront").textContent = c.mastered ? "✓ Sudah Hafal" : "Pertanyaan";
+                document.getElementById("fcFrontQuestion").textContent = c.q;
+                document.getElementById("fcBackAnswer").textContent = c.a;
+                document.getElementById("fcIndexLabel").textContent = "Kartu " + (fcIdx + 1) + " dari " + cards.length;
+                document.getElementById("fcInnerCard").classList.toggle("is-flipped", fcFlipped);
+            }
+
+            document.getElementById("fcFlipBox").addEventListener("click", function () {
+                fcFlipped = !fcFlipped;
+                document.getElementById("fcInnerCard").classList.toggle("is-flipped", fcFlipped);
+            });
+
+            document.getElementById("fcPrevBtn").addEventListener("click", function () {
+                if (!state.flashcards.length) return;
+                fcIdx = (fcIdx - 1 + state.flashcards.length) % state.flashcards.length;
+                fcFlipped = false;
+                renderFlashcard();
+            });
+
+            document.getElementById("fcNextBtn").addEventListener("click", function () {
+                if (!state.flashcards.length) return;
+                fcIdx = (fcIdx + 1) % state.flashcards.length;
+                fcFlipped = false;
+                renderFlashcard();
+            });
+
+            document.getElementById("fcMasterBtn").addEventListener("click", function () {
+                if (!state.flashcards.length) return;
+                const c = state.flashcards[fcIdx];
+                if (!c.mastered) {
+                    c.mastered = true;
+                    saveState();
+                    renderFlashcard();
+                    awardXp(10, "Flashcard Dihafalkan!");
+                } else {
+                    c.mastered = false;
+                    saveState();
+                    renderFlashcard();
+                    showToast("Status hafal dibatalkan");
+                }
+            });
+
+            document.getElementById("fcAddForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const cat = document.getElementById("fcNewCat").value.trim();
+                const q = document.getElementById("fcNewFront").value.trim();
+                const a = document.getElementById("fcNewBack").value.trim();
+                if (!cat || !q || !a) return;
+
+                state.flashcards.push({ id: Date.now(), cat: cat, q: q, a: a, mastered: false });
+                saveState();
+                e.target.reset();
+                fcIdx = state.flashcards.length - 1;
+                fcFlipped = false;
+                renderFlashcard();
+                showToast("Kartu hafalan baru ditambahkan!");
+            });
+
+            renderFlashcard();
+        });
+    </script>
+</body>
+</html>
